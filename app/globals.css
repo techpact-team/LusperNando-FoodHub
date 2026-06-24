@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foodhub-bg: #fff7ed;
+  --foodhub-dark: #0f172a;
+  --foodhub-primary: #f97316;
+  --foodhub-primary-dark: #ea580c;
+  --foodhub-gold: #d4a017;
+  --foodhub-muted: #64748b;
+  --foodhub-border: #fed7aa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--foodhub-bg);
+  color: var(--foodhub-dark);
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@layer utilities {
+  .text-xs {
+    font-size: 0.875rem;
+    line-height: 1.35rem;
+  }
+
+  .text-sm {
+    font-size: 1rem;
+    line-height: 1.6rem;
+  }
+
+  .text-base {
+    font-size: 1.0625rem;
+    line-height: 1.75rem;
+  }
+
+  .burner-heat {
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 48%,
+        transparent 52%
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 18px,
+        rgba(255, 255, 255, 0.05) 19px 20px
+      );
+    filter: blur(10px);
+    animation: burner-heat-wave 3.6s ease-in-out infinite;
+  }
+
+  .burner-flame {
+    transform-origin: 50% 100%;
+    animation: burner-flame-dance 1.2s ease-in-out infinite alternate;
+  }
+
+  .burner-flame-delay {
+    animation-delay: -0.45s;
+  }
+
+  .burner-flame-slow {
+    animation-duration: 1.65s;
+    animation-delay: -0.2s;
+  }
+
+  .burner-pulse {
+    animation: burner-pulse 2.4s ease-in-out infinite;
+  }
+
+  .burner-core {
+    animation: burner-core-pulse 1.1s ease-in-out infinite alternate;
+  }
+
+  .burner-spark {
+    position: absolute;
+    z-index: 20;
+    height: 9px;
+    width: 9px;
+    border-radius: 9999px;
+    background: #fed7aa;
+    box-shadow: 0 0 18px rgba(251, 146, 60, 0.95);
+    animation: burner-spark-rise 2.6s ease-in-out infinite;
+  }
+
+  .burner-spark-delay {
+    animation-delay: -1.1s;
+  }
+
+  .burner-spark-slow {
+    animation-duration: 3.3s;
+    animation-delay: -0.4s;
+  }
+}
+
+@keyframes burner-flame-dance {
+  0% {
+    transform: translateX(-50%) translateY(9px) scaleX(0.88) scaleY(0.94)
+      rotate(-4deg);
+    opacity: 0.78;
+  }
+
+  45% {
+    transform: translateX(-50%) translateY(-6px) scaleX(1.08) scaleY(1.08)
+      rotate(3deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(4px) scaleX(0.96) scaleY(1.16)
+      rotate(-1deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes burner-pulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(0.92);
+    opacity: 0.48;
+  }
+
+  50% {
+    transform: translateX(-50%) scale(1.18);
+    opacity: 0.9;
+  }
+}
+
+@keyframes burner-core-pulse {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.78;
+  }
+
+  100% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes burner-heat-wave {
+  0%,
+  100% {
+    transform: translateY(14px) skewX(-5deg);
+    opacity: 0.28;
+  }
+
+  50% {
+    transform: translateY(-18px) skewX(6deg);
+    opacity: 0.56;
+  }
+}
+
+@keyframes burner-spark-rise {
+  0% {
+    transform: translateY(42px) scale(0.4);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-96px) translateX(20px) scale(1);
+    opacity: 0;
+  }
+}
